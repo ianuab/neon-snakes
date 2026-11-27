@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070f" />
+  <title>Neon Snakes</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%233cf0ff'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="juego"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="oculto">
+    <div id="longitud"><span>Longitud</span><strong id="longitud-valor">0</strong></div>
+    <div id="ranking">
+      <h3>Ranking</h3>
+      <ol id="ranking-lista"></ol>
+    </div>
+    <canvas id="minimapa" width="140" height="140"></canvas>
+    <button id="boton-turbo" aria-label="Turbo">⚡</button>
+  </div>
+
+  <!-- Pantalla de inicio -->
+  <div id="inicio" class="pantalla">
+    <div class="tarjeta">
+      <h1 class="titulo">NEON<br /><span>SNAKES</span></h1>
+      <p class="sub">Come orbes, crece y haz que los demás choquen contigo.</p>
+      <form id="form-inicio" autocomplete="off">
+        <input id="nombre" maxlength="16" placeholder="Tu nombre" />
+        <div id="colores" aria-label="Elige color"></div>
+        <button type="submit" class="boton">Jugar</button>
+      </form>
+      <p class="ayuda" id="ayuda-controles"></p>
+    </div>
+  </div>
+
+  <!-- Pantalla de muerte -->
+  <div id="muerte" class="pantalla oculto">
+    <div class="tarjeta">
+      <h2 class="titulo-muerte">¡Has caído!</h2>
+      <p id="muerte-texto" class="sub"></p>
+      <p class="record">Longitud final: <strong id="muerte-longitud">0</strong></p>
+      <button id="boton-revivir" class="boton">Jugar otra vez</button>
+    </div>
+  </div>
+
+  <div id="aviso-conexion" class="oculto">Conectando con el servidor…</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
