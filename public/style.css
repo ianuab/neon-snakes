@@ -180,6 +180,31 @@ body.tactil #boton-turbo { display: block; }
   z-index: 20; font-size: 14px;
 }
 
+/* ------------------------------------------------ feed de eliminaciones */
+#feed {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  max-width: calc(100% - 440px);
+  pointer-events: none;
+  z-index: 15;
+}
+.aviso-kill {
+  max-width: 100%;
+  padding: 6px 16px;
+  font-size: 15px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--vidrio);
+  border: 1px solid rgba(255, 60, 199, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 0 14px rgba(255, 60, 199, 0.35);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  animation: aviso-entra 0.25s ease, aviso-sale 0.4s ease 2.6s forwards;
+}
+.aviso-kill b { color: var(--neon); text-shadow: 0 0 8px var(--neon); }
+.aviso-kill i { font-style: normal; color: var(--rosa); text-shadow: 0 0 8px var(--rosa); }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes aviso-sale { to { opacity: 0; transform: translateY(-6px); } }
+
 /* ------------------------------------------------ móvil */
 @media (max-width: 600px) {
   #ranking { width: 140px; font-size: 12px; padding: 8px 10px; right: 10px; top: 10px; }
@@ -187,4 +212,6 @@ body.tactil #boton-turbo { display: block; }
   #minimapa { width: 96px; height: 96px; right: 10px; bottom: 10px; }
   #longitud { left: 10px; bottom: 10px; }
   #longitud strong { font-size: 22px; }
+  #feed { top: 10px; left: 56px; right: 160px; transform: none; max-width: none; }
+  .aviso-kill { font-size: 12px; padding: 4px 10px; }
 }

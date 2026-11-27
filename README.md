@@ -22,6 +22,7 @@ Proyecto de Tecnologia Web — UAB.
 | S → todos | `estado` | `{ s: serpientes, a: orbes nuevos, r: orbes quitados }` (20/s) |
 | S → todos | `ranking` | top 10 (2/s) |
 | S → C | `muerto` | `{ longitud, asesino }` |
+| S → todos | `eliminacion` | `{ asesino, victima }` (nombres) cuando una serpiente mata a otra |
 
 ## Ejecutar en local
 

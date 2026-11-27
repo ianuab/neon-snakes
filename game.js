@@ -37,7 +37,7 @@ class Juego {
     // Cambios de este tick (para enviar solo diferencias de orbes)
     this.orbesNuevos = [];
     this.orbesQuitados = [];
-    this.muertes = [];             // [{id, longitud, asesino, esBot}]
+    this.muertes = [];             // [{id, victima, longitud, asesino, esBot}]
     this.botsPendientes = [];      // respawn de bots: [{nombre, en: tick}]
 
     for (let i = 0; i < CONFIG.ORBES_OBJETIVO; i++) this.crearOrbeAleatorio();
@@ -138,7 +138,7 @@ class Juego {
     if (!this.serpientes.has(s.id)) return;
     this.serpientes.delete(s.id);
     this.convertirEnComida(s);
-    this.muertes.push({ id: s.id, longitud: Math.round(s.len), asesino: asesino ? asesino.nombre : null, esBot: s.esBot });
+    this.muertes.push({ id: s.id, victima: s.nombre, longitud: Math.round(s.len), asesino: asesino ? asesino.nombre : null, esBot: s.esBot });
     if (s.esBot) this.botsPendientes.push({ nombre: s.nombre, en: this.tick + 60 }); // reaparece en 3 s
   }
 

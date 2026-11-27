@@ -48,6 +48,7 @@ setInterval(() => {
 
   for (const m of juego.sacarMuertes()) {
     if (!m.esBot) io.to(m.id).emit('muerto', { longitud: m.longitud, asesino: m.asesino });
+    if (m.asesino) io.emit('eliminacion', { asesino: m.asesino, victima: m.victima }); // feed para todos
   }
 
   io.emit('estado', juego.estado());

@@ -104,6 +104,21 @@
     setTimeout(() => { if (!vivo) mostrar('muerte'); }, 900);
   });
 
+  // Feed de eliminaciones: "⚡ Ian ha eliminado a Neo" durante 3 s, máx. 3 a la vez
+  socket.on('eliminacion', (d) => {
+    const feed = $('feed');
+    const div = document.createElement('div');
+    div.className = 'aviso-kill';
+    const b = document.createElement('b');
+    b.textContent = d.asesino;
+    const i = document.createElement('i');
+    i.textContent = d.victima;
+    div.append('⚡ ', b, ' ha eliminado a ', i);
+    feed.appendChild(div);
+    while (feed.children.length > 3) feed.firstChild.remove();
+    setTimeout(() => div.remove(), 3000);
+  });
+
   socket.on('ranking', (lista) => {
     const ol = $('ranking-lista');
     ol.innerHTML = '';
