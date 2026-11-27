@@ -15,7 +15,7 @@
   const esTactil = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   if (esTactil) document.body.classList.add('tactil');
   $('ayuda-controles').textContent = esTactil
-    ? 'Toca y arrastra para girar · ⚡ para turbo'
+    ? 'Pon el pulgar en cualquier sitio y arrástralo (joystick) · ⚡ para turbo'
     : 'Mueve el ratón para girar · clic o espacio para turbo';
 
   // ------------------------------------------------------------ estado
@@ -145,14 +145,39 @@
   window.addEventListener('keydown', (e) => { if (e.code === 'Space' && vivo) { turbo = true; e.preventDefault(); } });
   window.addEventListener('keyup', (e) => { if (e.code === 'Space') turbo = false; });
 
-  function tocar(e) {
-    e.preventDefault();
-    for (const t of e.touches) {
-      if (t.target === canvas) { apuntar(t.clientX, t.clientY); break; }
-    }
+  // --- Joystick virtual (móvil): aparece donde pones el pulgar y apuntas arrastrando
+  const joy = $('joystick'), palanca = $('joystick-palanca');
+  const JOY_RADIO = 55;                 // px que puede desplazarse la palanca
+  let joyId = null, joyX = 0, joyY = 0;
+
+  function moverJoystick(x, y) {
+    let dx = x - joyX, dy = y - joyY;
+    const d = Math.hypot(dx, dy);
+    if (d > 8) anguloObjetivo = Math.atan2(dy, dx); // zona muerta: no cambia de rumbo por temblores
+    if (d > JOY_RADIO) { dx = (dx / d) * JOY_RADIO; dy = (dy / d) * JOY_RADIO; }
+    palanca.style.transform = `translate(${dx}px, ${dy}px)`;
   }
-  canvas.addEventListener('touchstart', tocar, { passive: false });
-  canvas.addEventListener('touchmove', tocar, { passive: false });
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (joyId !== null) return;
+    const t = e.changedTouches[0];
+    joyId = t.identifier; joyX = t.clientX; joyY = t.clientY;
+    joy.style.left = joyX + 'px';
+    joy.style.top = joyY + 'px';
+    palanca.style.transform = 'translate(0px, 0px)';
+    joy.classList.add('activo');
+  }, { passive: false });
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    for (const t of e.changedTouches) if (t.identifier === joyId) moverJoystick(t.clientX, t.clientY);
+  }, { passive: false });
+  const soltarJoystick = (e) => {
+    for (const t of e.changedTouches) {
+      if (t.identifier === joyId) { joyId = null; joy.classList.remove('activo'); }
+    }
+  };
+  canvas.addEventListener('touchend', soltarJoystick);
+  canvas.addEventListener('touchcancel', soltarJoystick);
 
   const bt = $('boton-turbo');
   const turboOn = (e) => { e.preventDefault(); turbo = true; bt.classList.add('pulsado'); };

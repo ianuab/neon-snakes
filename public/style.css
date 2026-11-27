@@ -158,9 +158,32 @@ input#nombre:focus { border-color: var(--neon); box-shadow: 0 0 16px rgba(60, 24
   border: 1px solid var(--borde);
 }
 
+/* Joystick flotante: aparece donde se apoya el pulgar */
+#joystick {
+  position: absolute;
+  width: 130px; height: 130px;
+  margin: -65px 0 0 -65px;
+  border-radius: 50%;
+  border: 2px solid rgba(60, 240, 255, 0.45);
+  background: radial-gradient(circle, rgba(60, 240, 255, 0.10), rgba(60, 240, 255, 0.03) 70%);
+  box-shadow: 0 0 24px rgba(60, 240, 255, 0.25), inset 0 0 20px rgba(60, 240, 255, 0.15);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+#joystick.activo { opacity: 1; }
+#joystick-palanca {
+  position: absolute; left: 50%; top: 50%;
+  width: 56px; height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #bffaff, #3cf0ff 60%, #1aa6c0);
+  box-shadow: 0 0 18px rgba(60, 240, 255, 0.9);
+}
+
 #boton-turbo {
   display: none;
-  position: absolute; left: 16px; bottom: 90px;
+  position: absolute; right: 16px; bottom: 170px;
   width: 72px; height: 72px; border-radius: 50%;
   font-size: 30px;
   color: #fff;
@@ -214,4 +237,5 @@ body.tactil #boton-turbo { display: block; }
   #longitud strong { font-size: 22px; }
   #feed { top: 10px; left: 56px; right: 160px; transform: none; max-width: none; }
   .aviso-kill { font-size: 12px; padding: 4px 10px; }
+  #boton-turbo { right: 14px; bottom: 120px; }
 }
